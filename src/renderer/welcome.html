@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>Bienvenido a Bolivar Browser</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { min-height: 100%; margin: 0; }
+      body {
+        display: grid;
+        color: #293a52;
+        background: radial-gradient(ellipse at 50% 30%, #f8fbff 0, #f3f7fc 66%, #eef3f9 100%);
+        font-family: "Segoe UI", Arial, sans-serif;
+        place-items: center;
+      }
+      main { width: min(660px, calc(100% - 48px)); margin-top: -28px; text-align: center; }
+      .mark {
+        display: grid; width: 68px; height: 68px; margin: 0 auto 21px; color: #fff;
+        place-items: center; border-radius: 22px; background: linear-gradient(145deg, #1765d1, #0d438f);
+        box-shadow: 0 12px 30px rgb(18 86 178 / 19%); font-size: 31px;
+      }
+      h1 { margin: 0; color: #182b47; font-size: clamp(24px, 4vw, 32px); letter-spacing: -1px; }
+      p { margin: 11px 0 30px; color: #74839a; font-size: 14px; line-height: 1.65; }
+      .hint {
+        display: inline-flex; align-items: center; gap: 9px; padding: 12px 16px;
+        color: #56708e; border: 1px solid #e3eaf3; border-radius: 10px; background: #fff;
+        box-shadow: 0 4px 15px rgb(23 53 89 / 4%); font-size: 12px;
+      }
+      .hint b { color: #155eb8; font-weight: 600; }
+      .foot { margin-top: 44px; color: #9aa6b6; font-size: 10px; letter-spacing: 1.1px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark" aria-hidden="true">◈</div>
+      <h1>Bienvenido a Bolivar Browser</h1>
+      <p>Navega por la web y conserva una copia del HTML de las páginas<br />que quieras procesar sin conexión.</p>
+      <div class="hint"><span>↗</span> Escribe una dirección web en la barra superior y presiona <b>Enter</b></div>
+      <div class="foot">NAVEGACIÓN WEB · ARCHIVO LOCAL</div>
+    </main>
+  </body>
+</html>

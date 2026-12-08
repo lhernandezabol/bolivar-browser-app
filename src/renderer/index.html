@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:"
+    />
+    <title>Bolivar Browser</title>
+    <link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./renderer.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true"><i class="bi bi-compass-fill"></i></div>
+        <div class="brand-copy">
+          <strong>Bolivar Browser</strong>
+          <span>Navegación y archivo local</span>
+        </div>
+        <div class="page-heading ms-auto">
+          <span id="loading-indicator" class="loading-indicator" aria-hidden="true"></span>
+          <span id="page-title">Página de bienvenida</span>
+        </div>
+      </div>
+      <div class="navigation-row">
+        <div class="navigation-controls">
+          <button class="icon-button" id="back-button" aria-label="Retroceder" title="Retroceder">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <button class="icon-button" id="forward-button" aria-label="Avanzar" title="Avanzar">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+          <button class="icon-button" id="reload-button" aria-label="Recargar" title="Recargar">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+          <button class="icon-button stop-button" id="stop-button" aria-label="Detener carga" title="Detener carga">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          <button class="icon-button" id="home-button" aria-label="Inicio" title="Inicio">
+            <i class="bi bi-house"></i>
+          </button>
+        </div>
+        <form id="address-form" class="address-form" autocomplete="off">
+          <i class="bi bi-lock-fill address-lock" aria-hidden="true"></i>
+          <input
+            id="address-input"
+            class="address-input"
+            type="text"
+            spellcheck="false"
+            aria-label="Dirección web"
+            placeholder="Escribe una dirección web"
+          />
+          <button class="address-go" type="submit" aria-label="Ir">
+            <i class="bi bi-arrow-return-left" aria-hidden="true"></i><span>Ir</span>
+          </button>
+        </form>
+        <div class="page-actions">
+          <button class="btn btn-outline-primary download-button" id="download-open-button" title="Descarga automática secuencial">
+            <i class="bi bi-collection"></i><span>Descarga automática</span>
+          </button>
+          <button class="btn btn-primary save-button" id="save-button">
+            <i class="bi bi-download"></i><span>Guardar HTML</span>
+          </button>
+          <button class="btn btn-light folder-button" id="folder-button" title="Abrir carpeta de guardados">
+            <i class="bi bi-folder2-open"></i><span>Abrir carpeta</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="browser-placeholder" aria-hidden="true"></main>
+
+    <footer class="status-bar">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <span id="status-message">Listo para navegar</span>
+      </div>
+      <span class="status-brand">BOLIVAR <span>•</span> NAVEGACIÓN PRIVADA LOCAL</span>
+    </footer>
+
+    <dialog id="download-dialog" class="download-dialog" aria-labelledby="download-title">
+      <div class="download-dialog-header">
+        <div>
+          <h2 id="download-title">Descarga automática</h2>
+          <p>Recorre listados en orden y guarda cada detalle antes de continuar.</p>
+        </div>
+        <button id="download-close-button" class="icon-button" type="button" aria-label="Cerrar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <form id="download-form">
+        <label class="download-field" for="download-url-template">
+          URL del listado con marcador <code>{page}</code>
+          <input
+            id="download-url-template"
+            class="form-control"
+            type="text"
+            value="http://127.0.0.1:4173/list?page={page}"
+            required
+          />
+        </label>
+        <div class="download-page-range">
+          <label class="download-field" for="download-start-page">
+            Página inicial
+            <input id="download-start-page" class="form-control" type="number" min="1" value="1" required />
+          </label>
+          <label class="download-field" for="download-end-page">
+            Página final
+            <input id="download-end-page" class="form-control" type="number" min="1" value="1" required />
+          </label>
+        </div>
+        <label class="download-field" for="download-destination">
+          Carpeta de destino
+          <div class="download-destination-row">
+            <input id="download-destination" class="form-control" type="text" readonly placeholder="Selecciona una carpeta" />
+            <button id="download-choose-folder" class="btn btn-light" type="button">Examinar…</button>
+          </div>
+        </label>
+        <p class="download-safety-note">
+          El portal SEA está autorizado por defecto. Otros sitios externos requieren configurar
+          BOLIVAR_BROWSER_AUTHORIZED_DOWNLOAD_ORIGINS y contar con un adaptador de validación compatible.
+        </p>
+        <div class="download-progress-panel" aria-live="polite">
+          <div class="download-progress-heading">
+            <strong id="download-progress-state">Listo</strong>
+            <span id="download-progress-count">Sin páginas procesadas</span>
+          </div>
+          <progress id="download-progress-bar" max="1" value="0"></progress>
+          <p id="download-progress-message">Selecciona la carpeta y el rango de páginas.</p>
+        </div>
+        <div class="download-actions">
+          <button id="download-resume-button" class="btn btn-light" type="button">Reanudar</button>
+          <button id="download-stop-button" class="btn btn-outline-danger" type="button" disabled>Detener</button>
+          <button id="download-start-button" class="btn btn-primary" type="submit">Iniciar descarga</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="app-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

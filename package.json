@@ -1,0 +1,38 @@
+{
+  "name": "bolivar-browser",
+  "productName": "Bolivar Browser",
+  "version": "0.2.0",
+  "description": "Navegador de escritorio Electron con guardado local de HTML.",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build": "tsc --project tsconfig.json && tsc --project tsconfig.renderer.json --noEmit && node scripts/copy-static.cjs && esbuild src/renderer/renderer.ts --bundle --platform=browser --format=iife --outfile=dist/renderer/renderer.js",
+    "start": "electron .",
+    "test": "npm run build && node --test && electron tests/electron-navigation-smoke.cjs && electron tests/electron-download-smoke.cjs",
+    "package:win": "npm run build && electron-builder --win portable --x64"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2"
+  },
+  "build": {
+    "appId": "com.bolivar.browser",
+    "productName": "Bolivar Browser",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "portable"
+    }
+  }
+}
